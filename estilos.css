@@ -144,6 +144,30 @@ a { color: inherit; }
     radial-gradient(ellipse 60% 70% at 72% 52%, rgba(5, 131, 195, .38), rgba(5, 131, 195, 0) 70%),
     radial-gradient(ellipse 120% 90% at 30% 0%, #0C2C8A 0%, var(--marino) 45%, var(--marino-hondo) 100%);
 }
+/* Fondo de la portada: costa con barcos langosteros, puerto y avión (img/portada-mar-*). Va pegado abajo y a todo
+   lo ancho; arriba el cielo se funde con el azul del mismo tono de la foto. Un velo a la izquierda deja leer el texto. */
+.portada-fondo {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(to bottom, #001A5C 0%, #00236D 100%);
+}
+.portada-fondo img {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: max(64%, 38.1vw);
+  object-fit: cover; object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
+}
+.portada-fondo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 34% 46% at 30% 58%, rgba(6, 22, 74, .5), rgba(6, 22, 74, 0) 100%),
+    linear-gradient(90deg, rgba(6, 22, 74, .85) 0%, rgba(6, 22, 74, .62) 36%, rgba(6, 22, 74, 0) 62%);
+}
+@media (max-width: 860px) {
+  .portada-fondo img { height: max(58%, 38.1vw); }
+  .portada-fondo::after {
+    background: linear-gradient(to bottom, rgba(6, 22, 74, 0) 40%, rgba(6, 22, 74, .55) 62%, rgba(6, 22, 74, .7) 100%);
+  }
+}
 .globo {
   position: absolute; z-index: 0; top: 50%; right: max(-2vw, -30px);
   width: min(104svh, 58vw, 1020px); aspect-ratio: 1; transform: translateY(-46%);

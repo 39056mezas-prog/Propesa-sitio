@@ -31,9 +31,9 @@
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="canonical" href="https://propesa.org/">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=11">
-<script src="sitio.js?v=11"></script>
-<script src="globo.js?v=11" defer></script>
+<link rel="stylesheet" href="estilos.css?v=12">
+<script src="sitio.js?v=12"></script>
+<script src="globo.js?v=12" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -74,6 +74,12 @@
 <main id="contenido">
 
 <section class="portada" id="inicio" aria-labelledby="t-inicio">
+  <div class="portada-fondo" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="img/portada-mar-960.webp 960w, img/portada-mar-1440.webp 1440w, img/portada-mar-2032.webp 2032w" sizes="100vw">
+      <img src="img/portada-mar-1440.jpg" alt="" width="2032" height="774" decoding="async">
+    </picture>
+  </div>
   <div class="globo" tabindex="0" role="img" aria-label="Globo terráqueo con las rutas aéreas de PROPESA: de Ensenada, Baja California, a China continental, Hong Kong y Taiwán. Arrastre o use las flechas para girarlo." data-textura="img/tierra-textura.jpg">
     <img class="globo-inicio" src="img/globo-inicio.jpg" alt="" width="900" height="900" fetchpriority="high" decoding="async">
     <canvas class="globo-gl" aria-hidden="true"></canvas>

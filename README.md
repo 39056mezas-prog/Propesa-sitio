@@ -24,7 +24,7 @@ Página de inicio de Proveedor del Pescador S.A. de C.V. HTML y CSS sin librerí
 
 ## Al publicar un cambio
 
-Sube el número `?v=` de `estilos.css`, `sitio.js` y `globo.js` en `index.html` (ahora `v=11`) para que los teléfonos no se queden con la versión vieja.
+Sube el número `?v=` de `estilos.css`, `sitio.js` y `globo.js` en `index.html` (ahora `v=12`) para que los teléfonos no se queden con la versión vieja.
 
 ## Antes de publicar
 
