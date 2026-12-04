@@ -124,6 +124,18 @@ components:
 
 # Design System: PROPESA
 
+## Estilo iOS (3/dic/2026) · manda sobre lo de abajo
+
+Pedido del usuario: pasar propesa.org al estilo iOS con su skill `apple-design` (la misma que se usó en la plataforma, v1.63–1.64). Donde este apartado choca con las secciones viejas de abajo (Archivo, esquinas de 6 px, reglas de color en las columnas, enlaces subrayados), **manda este apartado**. Lo que no se menciona aquí (fotos, globo, velos, orden y textos) sigue igual.
+
+- **Letra:** la del sistema (`-apple-system`, SF Pro en Apple; Segoe UI / Roboto en otros). Ya no se carga Archivo (se borró `fuentes/`). Cuerpo 17 px; títulos en 700 con interletrado −0.035em; tallas en `ui-rounded` (SF Rounded). El globo y el mapa usan la misma letra. *(branding.md › Best practices: la letra del sistema es la más legible en tamaños chicos.)*
+- **Secciones claras = listas agrupadas de iOS:** fondo `#F2F2F7` (negro en oscuro), tarjetas `#FFFFFF` (`#1C1C1E` en oscuro) de 22 px, sombra muy suave. Las columnas de «Con quién trabajamos» son tarjetas; los destinos son una lista agrupada con separadores finos que empiezan después del punto rojo; el correo es un renglón con mosaico azul (como Ajustes) y chevron. El mapa de Contacto es una tarjeta de 28 px.
+- **Color:** azul de la marca solo en la acción principal (Escríbanos, relleno `#0472AB`, letra blanca 5.25:1), enlaces (`#0472AB`, 4.7:1 sobre `#F2F2F7`; `#45B0EA` en oscuro, 7.0:1) e íconos. Texto `#16224A` (13.8:1), secundario `#46557A` (6.6:1), terciario `#6C6C70` (4.7:1). En oscuro `#FFFFFF` / `#AEAEB2` (7.7:1). Rojo langosta solo en rutas y destinos.
+- **Controles:** cápsulas (botones, Iniciar sesión, menú, tallas, pista del globo). Enlaces sin subrayado, con chevron ›. Al tocar, el botón se encoge a 97 % (sin esto con «Reducir movimiento»). Mínimo 44 px.
+- **Vidrio (Liquid Glass) solo en la capa que flota** (liquid-glass.md › Where the material belongs): cabecera al bajar, menú del teléfono, «Iniciar sesión», botón ☰ y la pista del globo. Arriba de la portada la cabecera es solo un degradado (borde de desplazamiento). Sobre las secciones claras, en tema claro, la cabecera pasa a vidrio claro con letra oscura y logo a color (`sitio.js` mira qué sección queda debajo), como las barras de iOS. La ficha del producto usa material oscuro con desenfoque: es contenido, no vidrio.
+- **Tema oscuro:** según el equipo (`prefers-color-scheme`); no hay botón para cambiarlo (dark-mode.md). Las escenas con foto y la portada no cambian.
+- **Accesibilidad:** «Menos transparencia» deja el vidrio opaco; «Más contraste» marca más los separadores y el texto secundario; «Reducir movimiento» quita paralaje, entradas y el encogido de botones.
+
 ## Overview
 
 **Creative North Star: "The Living Chart"**

@@ -3,6 +3,8 @@
 // Se gira arrastrando dentro de un límite (entre Asia y Baja California); al soltar sigue
 // girando y frena. Encima, en un lienzo 2D: rutas en arcos, luces que viajan, puntos y nombres.
 (function () {
+  // Letra del sistema (SF Pro en iPhone, iPad y Mac), igual que el resto del sitio.
+  var LETRA = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif';
   'use strict';
   var RAD = Math.PI / 180;
   // 8/nov/2026 (usuario: «quiero poder girar el globo»): de lado gira completo (360°); arriba y abajo con límite.
@@ -197,7 +199,7 @@
       // pantallas chicas o con zoom no salían). En un globo chico la letra y la separación se achican.
       var fs = Math.max(11, Math.min(19, R / 22)), ks = Math.max(.72, fs / 19);
       function nombre(txt, x, y, al, peso, color) {
-        ctx.font = peso + ' ' + fs + 'px Archivo, system-ui, sans-serif';
+        ctx.font = peso + ' ' + fs + 'px ' + LETRA;
         ctx.textAlign = al; ctx.textBaseline = 'middle';
         ctx.lineWidth = Math.max(3, fs * .27); ctx.strokeStyle = 'rgba(6,22,74,.9)'; ctx.strokeText(txt, x, y);
         ctx.fillStyle = color || '#fff'; ctx.fillText(txt, x, y);
@@ -226,7 +228,7 @@
       }
       {
         var o = proy(-178, 12);
-        if (o[2] > 0.2) { ctx.globalAlpha = .8; ctx.font = 'italic 450 ' + (fs * 1.05) + 'px Archivo, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('O c é a n o   P a c í f i c o', o[0], o[1]); ctx.globalAlpha = 1; }
+        if (o[2] > 0.2) { ctx.globalAlpha = .8; ctx.font = 'italic 500 ' + (fs * 1.05) + 'px ' + LETRA; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('O c é a n o   P a c í f i c o', o[0], o[1]); ctx.globalAlpha = 1; }
       }
     }
 

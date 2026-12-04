@@ -2,6 +2,10 @@
 
 Página de inicio de Proveedor del Pescador S.A. de C.V. HTML y CSS sin librerías ni servicios externos, publicada en Vercel.
 
+## Estilo iOS (3/dic/2026)
+
+El sitio usa el lenguaje de iOS, como la plataforma: letra del sistema (SF Pro en iPhone, iPad y Mac; Segoe UI en Windows; Roboto en Android), secciones claras con fondo gris y tarjetas blancas de esquinas grandes, botones en cápsula, vidrio solo en lo que flota (cabecera, menú, «Iniciar sesión», la pista del globo) y tema claro u oscuro según el equipo. Detalles en `DESIGN.md` › «Estilo iOS».
+
 ## Archivos
 
 | Archivo | Qué es |
@@ -13,7 +17,6 @@ Página de inicio de Proveedor del Pescador S.A. de C.V. HTML y CSS sin librerí
 | `img/tierra-textura.jpg` | Imagen satelital de la Tierra para el globo (NASA Blue Marble, dominio público), 2048×1024, 284 KB. No la agrande: con 4096 px el teléfono se quedaba sin memoria y quitaba el 3D |
 | `img/globo-inicio.jpg` | Foto fija del globo para equipos sin gráficos 3D |
 | `img/mapa-baja-1600.jpg`, `img/mapa-baja-2400.jpg` | Mapa satelital de Baja California (mitad derecha de Contacto), en dos tamaños: el navegador baja el de 2400 px solo en pantallas de alta resolución. Hecho el 21/nov/2026 con mosaicos de NASA Blue Marble (relieve y batimetría, 500 m por píxel, dominio público) de @freetiler/nasa-bluemarble, nivel 8, en proyección Mercator. Sustituye a `mapa-satelital.jpg`, que salía borroso porque era un recorte ampliado de la textura chica del globo. Si se cambia la imagen, use otro nombre de archivo: `img/` se guarda 30 días en caché. El punto de Ensenada y el nombre «Baja California» (girado sobre la península) están en el SVG de `index.html`, en las mismas medidas 1600×900 |
-| `fuentes/` | Letra Archivo (licencia OFL, incluida) |
 | `img/logo-propesa*.svg` | Logo PROPESA (el mismo de la app «PROPESA — Procesos y Operaciones»), a color y en blanco |
 | `img/og-image.jpg` | Vista previa al compartir el link (WhatsApp, Facebook…): 1200×630, menos de 300 KB. Si se cambia, subir `?v=` en las etiquetas `og:image`/`twitter:image` de `index.html` |
 | `favicon.svg` | La langosta blanca de la app |
@@ -24,12 +27,12 @@ Página de inicio de Proveedor del Pescador S.A. de C.V. HTML y CSS sin librerí
 
 ## Al publicar un cambio
 
-Sube el número `?v=` de `estilos.css`, `sitio.js` y `globo.js` en `index.html` (ahora `v=12`) para que los teléfonos no se queden con la versión vieja.
+Sube el número `?v=` de `estilos.css`, `sitio.js` y `globo.js` en `index.html` (ahora `v=13`) para que los teléfonos no se queden con la versión vieja.
 
 ## Antes de publicar
 
 1. **Fotos.** Ya están puestas: 3 fotos en `fotos/`: langosta sobre el tanque (Almacenaje), empaque (Maquila) y caja de langostas (Producto), cada una de fondo de una sección completa. Para cambiar una, reemplace el archivo con otro del mismo nombre: foto limpia, sin fondo revuelto, de al menos 1080 px de ancho, JPG de menos de 300 KB.
-2. **Logo.** Es el mismo logo de la app: `img/logo-propesa-blanco.svg` (blanco, en la cabecera y el pie); `img/logo-propesa.svg` es la versión a color, por si se necesita. Si algún día llega el archivo oficial, reemplace esos dos archivos con el mismo nombre.
+2. **Logo.** Es el mismo logo de la app: `img/logo-propesa-blanco.svg` (blanco, en la cabecera y el pie) y `img/logo-propesa.svg` (a color, en la cabecera cuando pasa sobre las secciones claras). Si algún día llega el archivo oficial, reemplace esos dos archivos con el mismo nombre.
 3. **Iniciar sesión.** El botón apunta a `https://app.propesa.org/#entrar` (el `#entrar` hace que la app abra el formulario sola, sin otro clic). Si la app queda en otra dirección, cámbiela en `index.html` (dos lugares: cabecera y pie).
 
 ## Publicar
