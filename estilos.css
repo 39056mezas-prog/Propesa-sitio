@@ -4,10 +4,10 @@
    - Secciones claras como listas agrupadas de iOS: fondo gris #F2F2F7, tarjetas blancas de esquinas grandes.
    - Botones en cápsula; el azul de la marca solo en la acción principal, los enlaces y los íconos.
    - Vidrio (Liquid Glass) solo en lo que flota: cabecera, menú, botón de entrar y la pista del globo.
-   - Tema claro y oscuro según el equipo. «Menos transparencia» y «Más contraste» del sistema tienen respuesta. */
+   - Siempre en tema claro, aunque el equipo esté en modo oscuro (pedido del usuario, 4/dic/2026). «Menos transparencia» y «Más contraste» del sistema tienen respuesta. */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light only;
   /* Colores del logo */
   --marino: #0A2373;
   --marino-hondo: #06164A;
@@ -19,7 +19,7 @@
   --sobre-marino: #C9D6F0;
   --linea-oscura: rgba(255, 255, 255, .16);
 
-  /* Colores con significado (cambian en tema oscuro) */
+  /* Colores con significado (el sitio siempre va en tema claro) */
   --fondo-agrupado: #F2F2F7;  /* systemGroupedBackground */
   --tarjeta: #FFFFFF;         /* secondarySystemGroupedBackground */
   --tarjeta-hover: #F7F9FC;
@@ -44,27 +44,8 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
   --cabecera: 72px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fondo-agrupado: #000000;
-    --tarjeta: #1C1C1E;
-    --tarjeta-hover: #2C2C2E;
-    --relleno: rgba(118, 118, 128, .24);
-    --texto: #FFFFFF;
-    --texto-2: #AEAEB2;       /* 7.7:1 sobre #1C1C1E */
-    --texto-3: #AEAEB2;
-    --titulo: #FFFFFF;
-    --titulo-2: var(--azul-claro);
-    --enlace: #45B0EA;        /* 7.0:1 sobre #1C1C1E */
-    --separador: rgba(84, 84, 88, .6);
-    --sombra: none;
-  }
-}
 @media (prefers-contrast: more) {
   :root { --separador: rgba(60, 60, 67, .5); --texto-2: var(--texto); --linea-oscura: rgba(255, 255, 255, .45); }
-}
-@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-  :root { --separador: rgba(235, 235, 245, .5); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -172,8 +153,8 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; font-weight: 500; border-radius: 10px; color: inherit; }
 .menu a:hover { background: rgba(255, 255, 255, .12); }
 
-/* Barra clara sobre las secciones claras (solo en tema claro; en oscuro esas secciones son negras) */
-@media (prefers-color-scheme: light) {
+/* Barra clara sobre las secciones claras (el sitio siempre va en tema claro) */
+@media all {
   .cabecera.solida.sobre-claro { color: #1C1C1E; background: rgba(249, 249, 251, .94); box-shadow: inset 0 -.5px 0 rgba(0, 0, 0, .14); }
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .cabecera.solida.sobre-claro { background: rgba(249, 249, 251, .72); }
@@ -487,7 +468,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   .globo-pista { background: #0A2373; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .ficha { background: #0A1E62; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: light) {
+@media (prefers-reduced-transparency: reduce) {
   .cabecera.solida.sobre-claro, .cabecera.sobre-claro .menu ul { background: #F9F9FB; }
 }
 
