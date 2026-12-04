@@ -3,9 +3,9 @@
 // Se gira arrastrando dentro de un límite (entre Asia y Baja California); al soltar sigue
 // girando y frena. Encima, en un lienzo 2D: rutas en arcos, luces que viajan, puntos y nombres.
 (function () {
+  'use strict';
   // Letra del sistema (SF Pro en iPhone, iPad y Mac), igual que el resto del sitio.
   var LETRA = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif';
-  'use strict';
   var RAD = Math.PI / 180;
   // 8/nov/2026 (usuario: «quiero poder girar el globo»): de lado gira completo (360°); arriba y abajo con límite.
   // Si nadie lo toca unos segundos, regresa solo a Ensenada y Asia.
@@ -17,6 +17,16 @@
     { n: 'China continental', p: [110, 31.5], dx: 12, dy: -14, a: 'left' },
     { n: 'Taiwán', p: [120.97, 23.75], dx: 14, dy: 2, a: 'left' },
     { n: 'Hong Kong', p: [114.17, 22.3], dx: -6, dy: 22, a: 'center' }
+  ];
+
+  // Barcos de pesca (pedido del usuario, 3/dic/2026: «quiero barquitos de pesca en el mundo 3D»). Modelo 3D de un caique
+  // (img/barco-pesca-1.bin, hecho de herramientas/caique-fishing-boat.glb con herramientas/hornear_barco.py). Van frente a la costa del Pacífico de
+  // Baja California, donde pescan la langosta las cooperativas; cada uno da vueltas despacio y se mece.
+  // p: centro [lon, lat]; r: radio de la vuelta en grados; per: segundos por vuelta; s: sentido; f: fase.
+  var BARCOS = [
+    { p: [-116.2, 28.7], r: .5, per: 90, s: 1, f: .1 },
+    { p: [-113.9, 25.3], r: .55, per: 110, s: -1, f: .55, chico: false },   // en un globo chico (teléfono) no cabe
+    { p: [-111.2, 21.9], r: .45, per: 80, s: 1, f: .8 }
   ];
 
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,7 +51,7 @@
   function iniciar() {
     var caja = document.querySelector('.globo');
     if (!caja) return;
-    var gl, prog, tex, lienzo = caja.querySelector('.globo-gl'), capa = caja.querySelector('.globo-capa');
+    var gl, prog, tex, barco = null, lienzo = caja.querySelector('.globo-gl'), capa = caja.querySelector('.globo-capa');
     var ctx = capa.getContext('2d');
     var portada = document.querySelector('.portada');
     var rutas = DEST.map(function (d) { return arco(ENS, d.p, 140); });
@@ -104,6 +114,46 @@
         listo = true; caja.classList.add('vivo');
       };
       img.src = caja.getAttribute('data-textura');
+
+      // Barcos: segundo programa que dibuja el modelo 3D con la misma proyección del globo (ortográfica, radio R).
+      // Cada vértice: posición int16 (×4096), normal int8 y color sRGB uint8 (12 bytes). Lo de abajo de la línea
+      // de flotación no se dibuja, para que el casco quede «en el agua».
+      var bvs = [
+        'attribute vec3 p;attribute vec3 n;attribute vec3 col;',
+        'uniform mat3 m;uniform vec3 t;uniform vec2 c;uniform float r;uniform vec2 sz;',
+        'varying vec3 vc;varying float vy;varying float vl;',
+        'void main(){',
+        ' vec3 P=t+m*p; vec3 N=normalize(m*n);',
+        ' vy=p.y; vc=col; vl=max(dot(N,normalize(vec3(-.2,.35,1.))),0.);',
+        ' vec2 s=c+vec2(P.x,-P.y)*r;',
+        ' gl_Position=vec4(s.x/sz.x*2.-1.,1.-s.y/sz.y*2.,-P.z*.5,1.);',
+        '}'
+      ].join('\n');
+      var bfs = 'precision mediump float;uniform float a;varying vec3 vc;varying float vy;varying float vl;' +
+        'void main(){if(vy<-60.)discard;gl_FragColor=vec4(vc*(.5+.62*vl)*a,a);}';
+      var bv = sh(gl.VERTEX_SHADER, bvs), bf = sh(gl.FRAGMENT_SHADER, bfs);
+      if (bv && bf) {
+        var bp = gl.createProgram(); gl.attachShader(bp, bv); gl.attachShader(bp, bf); gl.linkProgram(bp);
+        if (gl.getProgramParameter(bp, gl.LINK_STATUS)) {
+          barco = {
+            prog: bp, buf: null, n: 0,
+            L: { p: gl.getAttribLocation(bp, 'p'), n: gl.getAttribLocation(bp, 'n'), col: gl.getAttribLocation(bp, 'col') },
+            U: { m: gl.getUniformLocation(bp, 'm'), t: gl.getUniformLocation(bp, 't'), c: gl.getUniformLocation(bp, 'c'),
+                 r: gl.getUniformLocation(bp, 'r'), sz: gl.getUniformLocation(bp, 'sz'), a: gl.getUniformLocation(bp, 'a') }
+          };
+          var xhr = new XMLHttpRequest();
+          xhr.open('GET', caja.getAttribute('data-barco'));
+          xhr.responseType = 'arraybuffer';
+          xhr.onload = function () {
+            var ab = xhr.response;
+            if (xhr.status !== 200 || !ab || ab.byteLength % 12) return;
+            barco.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, barco.buf);
+            gl.bufferData(gl.ARRAY_BUFFER, ab, gl.STATIC_DRAW);
+            barco.n = ab.byteLength / 12;
+          };
+          xhr.send();
+        }
+      }
     }
 
     // --- tamaño ---
@@ -124,8 +174,8 @@
     }
 
     // --- el avión de la ruta ---
-    // Lo único que se mueve sobre el globo (pedido del usuario, 7/nov/2026): un avioncito de carga que va por la ruta
-    // de Ensenada a China continental, con su sombra en el mar. Sin barcos, lancha, langostas ni avión grande.
+    // Un avioncito de carga que va por la ruta de Ensenada a China continental, con su sombra en el mar (7/nov/2026).
+    // Desde el 3/dic/2026 también hay barcos de pesca en 3D frente a Baja California (ver BARCOS).
     // Marco local en (lon, lat): x = este, y = sur, en px; se encoge hacia el borde como la Tierra.
     function marco(lon, lat, s) {
       var p = proy(lon, lat);
@@ -159,6 +209,50 @@
       if (marco(b[0], b[1], s * 1.25)) { ctx.globalAlpha *= fade; ctx.rotate(-h); avion(false); }
       ctx.restore();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
+    }
+
+    // --- los barcos ---
+    // Vector del mundo a la vista (el mismo giro que proy).
+    function aVista(v) {
+      var L = vista.lon * RAD, f0 = vista.lat * RAD;
+      var x = v[0] * Math.cos(L) - v[2] * Math.sin(L), z = v[0] * Math.sin(L) + v[2] * Math.cos(L), y = v[1];
+      return [x, y * Math.cos(f0) - z * Math.sin(f0), y * Math.sin(f0) + z * Math.cos(f0)];
+    }
+    function cruz(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    function mezcla(a, ka, b, kb) { return [a[0] * ka + b[0] * kb, a[1] * ka + b[1] * kb, a[2] * ka + b[2] * kb]; }
+    function barcosDibujar(t) {
+      if (!barco || !barco.n) return;
+      var largo = Math.max(.064, 15 / R), k = largo / 7.32 / 4096;   // el modelo mide 7.32 de proa a popa
+      gl.useProgram(barco.prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, barco.buf);
+      gl.enableVertexAttribArray(barco.L.p); gl.vertexAttribPointer(barco.L.p, 3, gl.SHORT, false, 12, 0);
+      gl.enableVertexAttribArray(barco.L.n); gl.vertexAttribPointer(barco.L.n, 3, gl.BYTE, true, 12, 6);
+      gl.enableVertexAttribArray(barco.L.col); gl.vertexAttribPointer(barco.L.col, 3, gl.UNSIGNED_BYTE, true, 12, 9);
+      gl.uniform2f(barco.U.c, cx, cy); gl.uniform1f(barco.U.r, R); gl.uniform2f(barco.U.sz, W, H);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      BARCOS.forEach(function (b, i) {
+        if (b.chico === false && R < 240) return;
+        // dónde va: una vuelta lenta alrededor de su punto; la proa sigue la vuelta
+        var g = 2 * Math.PI * (b.f + b.s * t / 1000 / b.per), c0 = Math.cos(b.p[1] * RAD);
+        var lat = b.p[1] + b.r * Math.sin(g), lon = b.p[0] + b.r * Math.cos(g) / c0;
+        var h = Math.atan2(-b.s * Math.sin(g), b.s * Math.cos(g));          // rumbo desde el norte hacia el este
+        var bal = quieto ? 0 : .09 * Math.sin(t / 1150 + i * 2.1), cab = quieto ? 0 : .045 * Math.sin(t / 1730 + i * 1.3);
+        var l = lon * RAD, f = lat * RAD;
+        var U = [Math.cos(f) * Math.sin(l), Math.sin(f), Math.cos(f) * Math.cos(l)];
+        var E = [Math.cos(l), 0, -Math.sin(l)], N = [-Math.sin(f) * Math.sin(l), Math.cos(f), -Math.sin(f) * Math.cos(l)];
+        var F = mezcla(N, Math.cos(h), E, Math.sin(h)), X = cruz(U, F);
+        var U1 = mezcla(U, Math.cos(bal), X, Math.sin(bal)), X1 = mezcla(X, Math.cos(bal), U, -Math.sin(bal));   // se mece de lado
+        var F2 = mezcla(F, Math.cos(cab), U1, Math.sin(cab)), U2 = mezcla(U1, Math.cos(cab), F, -Math.sin(cab));  // y cabecea
+        var T = aVista(U); if (T[2] < .06) return;
+        var x = aVista(X1), u = aVista(U2), w = aVista(F2);
+        gl.uniformMatrix3fv(barco.U.m, false, [x[0] * k, x[1] * k, x[2] * k, u[0] * k, u[1] * k, u[2] * k, w[0] * k, w[1] * k, w[2] * k]);
+        gl.uniform3f(barco.U.t, T[0], T[1], T[2]);
+        gl.uniform1f(barco.U.a, Math.min(1, (T[2] - .06) * 5));
+        gl.drawArrays(gl.TRIANGLES, 0, barco.n);
+      });
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      gl.disableVertexAttribArray(barco.L.p); gl.disableVertexAttribArray(barco.L.n); gl.disableVertexAttribArray(barco.L.col);
     }
 
     // --- capa 2D ---
@@ -224,7 +318,9 @@
         }
         ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0A2373'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(e[0], e[1], rr, 0, 7); ctx.fill(); ctx.stroke();
-        nombre('Ensenada', e[0], e[1] + fs * 1.6, 'center', 700); nombre('Baja California', e[0], e[1] + fs * 2.75, 'center', 500, '#C9D6F0');
+        // A la izquierda del punto (3/dic/2026): abajo quedan los barcos, en la costa de Baja California.
+        var ex = e[0] - rr - 9 * ks;
+        nombre('Ensenada', ex, e[1] + fs * .55, 'right', 700); nombre('Baja California', ex, e[1] + fs * 1.7, 'right', 500, '#C9D6F0');
       }
       {
         var o = proy(-178, 12);
@@ -263,10 +359,13 @@
         }
         if (gl && listo) {
           gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
           gl.uniform2f(U.c, cx * dpr, lienzo.height - cy * dpr);
           gl.uniform1f(U.r, R * dpr);
           gl.uniform2f(U.rot, vista.lon * RAD, vista.lat * RAD);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          barcosDibujar(quieto ? 0 : t);
         }
         capaDibujar(t);
         if (!capaLista) { capaLista = true; caja.classList.add('capa-lista'); }
