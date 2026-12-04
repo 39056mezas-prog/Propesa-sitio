@@ -20,43 +20,47 @@ colors:
   carta-agua: "#A9C9EE"
 typography:
   display:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", \"Segoe UI\", Roboto, Arial, sans-serif"
     fontSize: "clamp(2.6rem, 4.9vw, 4.8rem)"
     fontWeight: 700
     lineHeight: 1.06
-    letterSpacing: "-0.025em"
-    fontVariation: "'wdth' 82"
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", \"Segoe UI\", Roboto, Arial, sans-serif"
     fontSize: "clamp(2.4rem, 5.4vw, 4.8rem)"
     fontWeight: 700
     lineHeight: 1.06
-    letterSpacing: "-0.025em"
-    fontVariation: "'wdth' 82"
+    letterSpacing: "-0.035em"
   title:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", \"Segoe UI\", Roboto, Arial, sans-serif"
     fontSize: "1.3rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   lead:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", \"Segoe UI\", Roboto, Arial, sans-serif"
     fontSize: "clamp(1.1rem, 1.4vw, 1.28rem)"
     fontWeight: 400
     lineHeight: 1.6
   body:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", \"Segoe UI\", Roboto, Arial, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "1.02rem"
-    fontWeight: 650
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", \"Segoe UI\", Roboto, Arial, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 600
     lineHeight: 1.2
+  numeric:
+    fontFamily: "ui-rounded, \"SF Pro Rounded\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", Roboto, Arial, sans-serif"
+    fontSize: ".94rem"
+    fontWeight: 500
+    lineHeight: 1.4
 rounded:
-  sm: "4px"
-  md: "6px"
+  sm: "11px"
+  md: "22px"
+  lg: "28px"
   pill: "999px"
 spacing:
   inline-gap: "12px"
