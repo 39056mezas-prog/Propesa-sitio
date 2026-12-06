@@ -4,7 +4,7 @@ Página de inicio de Proveedor del Pescador S.A. de C.V. HTML y CSS sin librerí
 
 ## Estilo iOS (3/dic/2026)
 
-El sitio usa el lenguaje de iOS, como la plataforma: letra del sistema (SF Pro en iPhone, iPad y Mac; Segoe UI en Windows; Roboto en Android), secciones claras con fondo gris y tarjetas blancas de esquinas grandes, botones en cápsula, vidrio solo en lo que flota (cabecera, menú, «Iniciar sesión», la pista del globo) y tema claro u oscuro según el equipo. Detalles en `DESIGN.md` › «Estilo iOS».
+El sitio usa el lenguaje de iOS, como la plataforma: letra del sistema (SF Pro en iPhone, iPad y Mac; Segoe UI en Windows; Roboto en Android), secciones claras con fondo gris y tarjetas blancas de esquinas grandes, botones en cápsula, vidrio solo en lo que flota (cabecera, menú, «Iniciar sesión», la pista del globo) y siempre en tema claro, aunque el equipo esté en modo oscuro. Detalles en `DESIGN.md` › «Estilo iOS».
 
 ## Archivos
 

@@ -137,7 +137,7 @@ Pedido del usuario: pasar propesa.org al estilo iOS con su skill `apple-design` 
 - **Color:** azul de la marca solo en la acción principal (Escríbanos, relleno `#0472AB`, letra blanca 5.25:1), enlaces (`#0472AB`, 4.7:1 sobre `#F2F2F7`; `#45B0EA` en oscuro, 7.0:1) e íconos. Texto `#16224A` (13.8:1), secundario `#46557A` (6.6:1), terciario `#6C6C70` (4.7:1). En oscuro `#FFFFFF` / `#AEAEB2` (7.7:1). Rojo langosta solo en rutas y destinos.
 - **Controles:** cápsulas (botones, Iniciar sesión, menú, tallas, pista del globo). Enlaces sin subrayado, con chevron ›. Al tocar, el botón se encoge a 97 % (sin esto con «Reducir movimiento»). Mínimo 44 px.
 - **Vidrio (Liquid Glass) solo en la capa que flota** (liquid-glass.md › Where the material belongs): cabecera al bajar, menú del teléfono, «Iniciar sesión», botón ☰ y la pista del globo. Arriba de la portada la cabecera es solo un degradado (borde de desplazamiento). Sobre las secciones claras, en tema claro, la cabecera pasa a vidrio claro con letra oscura y logo a color (`sitio.js` mira qué sección queda debajo), como las barras de iOS. La ficha del producto usa material oscuro con desenfoque: es contenido, no vidrio.
-- **Tema oscuro:** según el equipo (`prefers-color-scheme`); no hay botón para cambiarlo (dark-mode.md). Las escenas con foto y la portada no cambian.
+- **Siempre claro (4/dic/2026, pedido del usuario):** el sitio no sigue el modo oscuro del equipo (`color-scheme: light only` en `estilos.css` y en la meta de `index.html`). Los valores «en oscuro» de arriba ya no se usan.
 - **Accesibilidad:** «Menos transparencia» deja el vidrio opaco; «Más contraste» marca más los separadores y el texto secundario; «Reducir movimiento» quita paralaje, entradas y el encogido de botones.
 
 ## Overview
