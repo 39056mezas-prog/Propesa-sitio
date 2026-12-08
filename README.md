@@ -47,6 +47,6 @@ Domicilio, R.F.C., ciudades o aeropuertos de destino, fechas de temporada, nombr
 
 ## Cómo sale en Google (9/nov/2026)
 - **Nombre del sitio** (la línea de arriba, junto al ícono): «PROPESA» (JSON-LD `WebSite.name` y `og:site_name`).
-- **Título:** «Envíos Internacionales y Almacenamiento de Langosta Viva | Proveedor del Pescador S.A. de C.V.» (`<title>`).
+- **Título:** «PROPESA | Proveedor del Pescador S.A. de C.V.» (`<title>`).
 - **Descripción:** empieza con «Proveedor del Pescador S.A. de C.V. (PROPESA): somos una empresa de Ensenada…» (`meta description`).
 - Google decide cuándo actualizar: después de publicar, en Google Search Console usa «Inspección de URL» → «Solicitar indexación» para `https://propesa.org/`. Puede tardar días.
